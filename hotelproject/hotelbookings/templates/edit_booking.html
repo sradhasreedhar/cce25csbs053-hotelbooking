@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Booking</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <h1>Edit Booking Details</h1>
+
+    <div class="container">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Guest Name:</label>
+            <input type="text" name="guest_name"
+                   value="{{ booking.guest_name }}" required>
+
+            <label>Room Number:</label>
+            <input type="text" name="room_number"
+                   value="{{ booking.room_number }}" required>
+
+            <label>Check-in Date:</label>
+            <input type="date" name="check_in_date"
+                   value="{{ booking.check_in_date }}" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" name="phone"
+                   value="{{ booking.phone }}" required>
+
+            <button type="submit">Update Booking</button>
+
+            <br><br>
+            <a href="/view-bookings/">Back to Bookings</a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

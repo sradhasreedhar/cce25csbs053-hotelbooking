@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Booking</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <h1>Add New Booking</h1>
+
+    <div class="container">
+
+        <form id="bookingForm" method="POST">
+            {% csrf_token %}
+
+            <label>Guest Name:</label>
+            <input type="text" name="guest_name" id="guest_name"
+                   placeholder="Enter guest name">
+
+            <label>Room Number:</label>
+            <input type="text" name="room_number" id="room_number"
+                   placeholder="Enter room number">
+
+            <label>Check-in Date:</label>
+            <input type="date" name="check_in_date" id="check_in_date">
+
+            <label>Phone Number:</label>
+            <input type="tel" name="phone" id="phone"
+                   placeholder="Enter phone number">
+
+            <button type="submit">Submit Booking</button>
+
+            <br><br>
+            <a href="/">Back to Home</a>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById("bookingForm").addEventListener("submit", function(event) {
+
+            let guest = document.getElementById("guest_name").value.trim();
+            let room = document.getElementById("room_number").value.trim();
+            let date = document.getElementById("check_in_date").value;
+            let phone = document.getElementById("phone").value.trim();
+
+            if (guest === "" || room === "" || date === "" || phone === "") {
+                alert("Please fill in all fields!");
+                event.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>
